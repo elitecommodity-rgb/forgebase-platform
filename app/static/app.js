@@ -127,6 +127,14 @@
       case "workspace": $app.innerHTML = viewWorkspace(); wireWorkspace(); break;
       default: $app.innerHTML = viewLanding();
     }
+    // Every view's markup may include [data-go] nav triggers (e.g. the landing
+    // page's hero CTAs) — wire them here, once, for every render, rather than
+    // relying on each view's own wire*() function to remember to do it. This
+    // used to be missing for the "landing" case specifically, so the big
+    // "Create a free account" / "Log in" hero buttons rendered but did nothing.
+    $app.querySelectorAll("[data-go]").forEach((el) =>
+      el.addEventListener("click", () => goto(el.dataset.go))
+    );
     if (state.showNewProjectModal) renderNewProjectModal();
     if (state.showDeleteConfirm) renderDeleteConfirmModal();
   }
@@ -254,7 +262,8 @@
   }
 
   function wireAuthForm() {
-    $app.querySelectorAll("[data-go]").forEach((el) => el.addEventListener("click", () => goto(el.dataset.go)));
+    // [data-go] links inside this view (e.g. "Sign up"/"Log in" switch link)
+    // are wired centrally in render() now — only the form submit is wired here.
     const form = document.getElementById("authForm");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
