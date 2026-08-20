@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.git/
+.gitignore
+data/control.db
+data/control.db-wal
+data/control.db-shm
+data/dbs/*.sqlite
+data/dbs/*.sqlite-wal
+data/dbs/*.sqlite-shm
+data/secret_key.txt

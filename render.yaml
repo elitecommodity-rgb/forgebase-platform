@@ -1,0 +1,31 @@
+# Render "Blueprint" — deploys this whole service from one file.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# What this provisions:
+#   - a web service built from the Dockerfile in this repo
+#   - a persistent disk mounted at /app/data, so the control-plane DB and
+#     every tenant's SQLite file survive restarts and redeploys
+#   - a stable SECRET_KEY generated once by Render and reused across
+#     workers/restarts (fixes the multi-worker session-cookie bug — see
+#     app/__init__.py's _get_secret_key() for why this matters)
+#
+# To deploy: connect this repo in the Render dashboard (New → Blueprint),
+# or point the Render MCP connector's create_web_service-style tools at
+# this repo once it's pushed to GitHub.
+
+services:
+  - type: web
+    name: forgebase
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "2"
+    disk:
+      name: forgebase-data
+      mountPath: /app/data
+      sizeGB: 1

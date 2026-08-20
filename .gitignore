@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/control.db
+data/control.db-wal
+data/control.db-shm
+data/dbs/*.sqlite
+data/dbs/*.sqlite-wal
+data/dbs/*.sqlite-shm
